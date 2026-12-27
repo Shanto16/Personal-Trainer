@@ -148,7 +148,7 @@ screens.settings = () => {
   };
 };
 
-(async () => {
+addEventListener('DOMContentLoaded', async () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.storage?.persist?.();
   try {
@@ -157,4 +157,4 @@ screens.settings = () => {
   } catch {
     view.innerHTML = '<p>Storage is blocked. Turn off private browsing and reopen the app.</p>';
   }
-})();
+});
