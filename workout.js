@@ -138,9 +138,8 @@ screens.session = () => {
   view.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { SEL = {s, e:b.dataset.e, back:'session'}; go('exercise'); });
   $('#back').onclick = () => go('train');
   $('#finish').onclick = async () => {
-    s.done = true; if (!(u.lastDone > s.date)) u.lastDone = s.date;
+    s.done = true; u.finished = [...new Set([...(u.finished || []), s.date])]; if (!(u.lastDone > s.date)) u.lastDone = s.date;
     await save();
-    if (s.date !== today()) return go('train');
     view.innerHTML = '<h1>Well done. Add a photo?</h1><div></div>';
     takePhoto($('div'), 'after', () => go('train'));
   };
